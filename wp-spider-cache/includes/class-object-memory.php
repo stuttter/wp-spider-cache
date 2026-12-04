@@ -514,10 +514,9 @@ class WP_Spider_Cache_Object extends WP_Spider_Cache_Object_Base {
 	 *
 	 * @since 7.0.0
 	 *
-	 * @return true Always returns true.
+	 * @return void
 	 */
 	public function __destruct() {
-		return true;
 	}
 }
 endif;
