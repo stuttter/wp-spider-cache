@@ -1,3 +1,10 @@
+## [6.0.2] - 2026-12-04
+
+- Avoid PHP 8 errors and dynamic-property warnings in cache backends.
+- Validate cache-key ownership and normalize key prefixes in the cache interface.
+- Stabilize cache-key sorting.
+- Declare compatibility with WordPress 7.2.
+
 ## [6.0.1] - 2021-05-29
 * Update author info
 

@@ -10,7 +10,7 @@ Tags:              cache, memcache, memcached, object, output
 Requires PHP:      7.2
 Requires at least: 5.2
 Tested up to:      7.2
-Stable tag:        6.0.1
+Stable tag:        6.0.2
 
 Your friendly neighborhood Memcached solution for WordPress objects and pages.
 
@@ -125,6 +125,12 @@ Yes. Yes. Yes.
 * Development: https://github.com/stuttter/wp-spider-cache/discussions
 
 == Changelog ==
+
+= [6.0.2] - 2026-12-04 =
+* Avoid PHP 8 errors and dynamic-property warnings in cache backends.
+* Validate cache-key ownership and normalize key prefixes in the cache interface.
+* Stabilize cache-key sorting.
+* Declare compatibility with WordPress 7.2.
 
 = [6.0.1] - 2021-05-29 =
 * Update author info
