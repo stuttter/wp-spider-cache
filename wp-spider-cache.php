@@ -13,7 +13,7 @@
  * Requires at least: 5.2
  * Requires PHP:      7.2
  * Tested up to:      7.2
- * Version:           6.0.1
+ * Version:           6.0.2
  */
 
 // Exit if accessed directly
