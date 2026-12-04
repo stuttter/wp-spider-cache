@@ -12,7 +12,7 @@
  * Domain Path:       /wp-spider-cache/includes/languages
  * Requires at least: 5.2
  * Requires PHP:      7.2
- * Tested up to:      5.8
+ * Tested up to:      7.2
  * Version:           6.0.1
  */
 
