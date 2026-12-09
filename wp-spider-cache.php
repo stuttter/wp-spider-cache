@@ -199,7 +199,7 @@ class WP_Spider_Cache_UI {
 			return;
 		}
 
-		wp_register_icon_collection(
+		$registered = wp_register_icon_collection(
 			'wp-spider-cache',
 			array(
 				'label'       => __( 'WP Spider Cache', 'wp-spider-cache' ),
@@ -207,6 +207,9 @@ class WP_Spider_Cache_UI {
 				'public'      => false,
 			)
 		);
+		if ( ! $registered ) {
+			return;
+		}
 
 		wp_register_icon(
 			'wp-spider-cache/spider-cache',
@@ -229,6 +232,8 @@ class WP_Spider_Cache_UI {
 	 */
 	public function get_menu_icon() {
 		return function_exists( 'wp_is_valid_icon_name' )
+			&& function_exists( 'wp_get_icon' )
+			&& '' !== wp_get_icon( 'wp-spider-cache/spider-cache' )
 			? 'wp-spider-cache/spider-cache'
 			: 'dashicons-editor-code';
 	}
