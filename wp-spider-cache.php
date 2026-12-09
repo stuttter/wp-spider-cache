@@ -162,6 +162,9 @@ class WP_Spider_Cache_UI {
 		add_action( 'user_admin_menu',       array( $this, 'admin_menu' ) );
 		add_action( 'network_admin_menu',    array( $this, 'admin_menu' ) );
 
+		// Icons
+		add_action( 'init', array( $this, 'register_icons' ) );
+
 		// Admin styling
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue' ) );
 
@@ -182,6 +185,60 @@ class WP_Spider_Cache_UI {
 	}
 
 	/**
+	 * Register the plugin's admin icons.
+	 *
+	 * @since 6.1.0
+	 * @return void
+	 */
+	public function register_icons() {
+		if (
+			! function_exists( 'wp_is_valid_icon_name' ) ||
+			! function_exists( 'wp_register_icon_collection' ) ||
+			! function_exists( 'wp_register_icon' )
+		) {
+			return;
+		}
+
+		$registered = wp_register_icon_collection(
+			'wp-spider-cache',
+			array(
+				'label'       => __( 'WP Spider Cache', 'wp-spider-cache' ),
+				'description' => __( 'Icons used by WP Spider Cache.', 'wp-spider-cache' ),
+				'public'      => false,
+			)
+		);
+		if ( ! $registered ) {
+			return;
+		}
+
+		wp_register_icon(
+			'wp-spider-cache/spider-cache',
+			array(
+				'label'     => __( 'Spider Cache', 'wp-spider-cache' ),
+				'file_path' => plugin_dir_path( __FILE__ ) . 'wp-spider-cache/assets/icons/spider-cache.svg',
+			)
+		);
+	}
+
+	/**
+	 * Return the admin menu icon.
+	 *
+	 * WordPress 7.2 and newer can render registered SVG icons in admin menus.
+	 * Older versions continue to use the existing Dashicon.
+	 *
+	 * @since 6.1.0
+	 *
+	 * @return string Namespaced icon name or Dashicon class.
+	 */
+	public function get_menu_icon() {
+		return function_exists( 'wp_is_valid_icon_name' )
+			&& function_exists( 'wp_get_icon' )
+			&& '' !== wp_get_icon( 'wp-spider-cache/spider-cache' )
+			? 'wp-spider-cache/spider-cache'
+			: 'dashicons-editor-code';
+	}
+
+	/**
 	 * Add the top-level admin menu
 	 *
 	 * @since 2.0.0
@@ -195,7 +252,7 @@ class WP_Spider_Cache_UI {
 			'manage_cache', // Single-site admins and multi-site super admins
 			'wp-spider-cache',
 			array( $this, 'page' ),
-			'dashicons-editor-code'
+			$this->get_menu_icon()
 		);
 
 		// Load page on hook

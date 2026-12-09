@@ -15,6 +15,6 @@
     }
   ],
   "scripts": {
-    "test": "php tests/test-keymaps.php"
+    "test": "php tests/test-keymaps.php && php tests/test-menu-icon.php && php tests/test-menu-icon-api.php"
   }
 }
